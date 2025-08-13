@@ -1,0 +1,256 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7f6;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.dashboard-container {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: #2c3e50;
+  color: white;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .logo {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 3rem;
+}
+
+.sidebar .nav {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar .nav a.nav-item {
+  display: flex;
+  align-items: center;
+  color: #bdc3c7;
+  text-decoration: none;
+  padding: 1rem;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 1.05rem;
+}
+
+.sidebar .nav a.nav-item i {
+  margin-right: 15px;
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar .nav a.nav-item:hover,
+.sidebar .nav a.nav-item.active {
+  background-color: #34495e;
+  color: #ffffff;
+}
+
+.sidebar .nav a.logout {
+  margin-top: auto;
+  color: #e74c3c;
+}
+
+.sidebar .nav a.logout:hover {
+    background-color: #c0392b;
+    color: white;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 3rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tab-content h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 1rem;
+}
+
+.dashboard-form {
+  max-width: 700px;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.input-group { margin-bottom: 1.5rem; }
+.input-group label { display: block; margin-bottom: 0.5rem; color: #555; font-weight: 600; }
+.input-group input, .input-group textarea, .input-group .file-input { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+.input-group textarea { resize: vertical; }
+.form-row { display: flex; gap: 1.5rem; }
+.form-row .input-group { flex: 1; }
+.btn { padding: 0.9rem 1.5rem; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; }
+.btn:hover { background: #0056b3; }
+hr { border: none; border-top: 1px solid #eee; margin: 2rem 0; }
+
+/* --- NEW / UPDATED STYLES --- */
+
+/* Dashboard Search and Profile Card */
+.search-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+}
+.search-container input {
+    flex-grow: 1;
+    padding: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.search-container .btn {
+    padding: 0.9rem 1.5rem;
+}
+
+.vehicle-profile-card {
+    display: flex;
+    max-width: 800px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.vehicle-profile-card img {
+    width: 300px;
+    height: auto;
+    object-fit: cover;
+}
+.vehicle-details {
+    padding: 1.5rem 2rem;
+    flex-grow: 1;
+}
+.vehicle-details h3 { margin: 0 0 0.5rem 0; font-size: 1.5rem; color: #333; }
+.vehicle-details .price { font-size: 1.25rem; font-weight: 600; color: #007bff; margin: 0 0 1rem 0; }
+.vehicle-details .location, .vehicle-details .owner { color: #666; margin: 0.5rem 0; }
+.vehicle-details i { margin-right: 8px; color: #999; }
+.vehicle-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-left: 1px solid #eee;
+    justify-content: center;
+}
+.btn-book { background: #28a745; }
+.btn-book:hover { background: #218838; }
+.btn-call { background: #ffc107; color: #333; }
+.btn-call:hover { background: #e0a800; }
+
+/* Map Search Placeholder */
+.placeholder-container {
+    text-align: center;
+    padding: 4rem;
+    background-color: #fff;
+    border-radius: 8px;
+    max-width: 700px;
+}
+.placeholder-container i {
+    font-size: 4rem;
+    color: #ced4da;
+    margin-bottom: 1.5rem;
+}
+.placeholder-container h3 {
+    font-size: 1.5rem;
+    color: #495057;
+}
+.placeholder-container p {
+    color: #6c757d;
+}
+
+/* 3-Column Booking History */
+.history-columns {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+.history-column {
+    flex: 1;
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.history-column h3 {
+    margin-top: 0;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+    color: #333;
+    font-size: 1.2rem;
+}
+.history-column .booking-card {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    border: 1px solid #eee;
+    margin-top: 1rem;
+}
+.booking-card-full { display: flex; justify-content: space-between; align-items: center; }
+.booking-details h4 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333; }
+.booking-details p { margin: 0.25rem 0; color: #666; font-size: 0.85rem; }
+.status { padding: 0.4rem 0.8rem; border-radius: 20px; color: white; font-weight: 600; font-size: 0.8rem; text-align: center; }
+.status.paid { background-color: #28a745; }
+.status.upcoming { background-color: #17a2b8; }
+.status.pending-payment { background-color: #fd7e14; }
+
+/* Verification & Payment Styles (from previous step) */
+.verification-status { padding: 1rem; border-radius: 8px; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; }
+.verification-status.pending { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+.saved-card { display: flex; align-items: center; padding: 1rem; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; }
+.saved-card i { font-size: 2rem; color: #0d6efd; margin-right: 1rem; }
+.saved-card span { font-family: monospace; font-size: 1.1rem; color: #333; flex-grow: 1; }
+.btn-remove { background: none; border: 1px solid #dc3545; color: #dc3545; padding: 0.3rem 0.8rem; border-radius: 5px; cursor: pointer; transition: all 0.2s; }
+.btn-remove:hover { background: #dc3545; color: white; }
+
+/* Dashboard Footer */
+.dashboard-footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #ddd;
+}
+.dashboard-footer p {
+    color: #666;
+}
+.dashboard-footer a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+}
+.dashboard-footer a:hover {
+    text-decoration: underline;
+}

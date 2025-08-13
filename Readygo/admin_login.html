@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - READY GO</title>
+  <link rel="stylesheet" href="css/admin_login_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="form-container">
+    <form action="/admin-login" method="post">
+      <h2>READY GO - Admin Panel</h2>
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <!-- This link should point to the new admin_dashboard.html -->
+       <!-- <button type="submit" class="btn">Login</button> -->
+      <a href="admin_dashboard.html" class="btn">Login</a>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - READY GO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="css/admin_dashboard_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <h1 class="logo">ADMIN</h1>
+      <ul class="nav">
+        <li><a href="#" class="nav-item active" onclick="showTab('overview', this)"><i class="fas fa-chart-pie"></i>Overview</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('verification', this)"><i class="fas fa-user-check"></i>Document Verification</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('users', this)"><i class="fas fa-users-cog"></i>User Management</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('revenue', this)"><i class="fas fa-wallet"></i>Platform Revenue</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('complaints', this)"><i class="fas fa-exclamation-circle"></i>Complaints</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('feedback', this)"><i class="fas fa-comment-dots"></i>App Feedback</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('settings', this)"><i class="fas fa-cogs"></i>Platform Settings</a></li>
+        <li><a href="admin_login.html" class="nav-item logout"><i class="fas fa-sign-out-alt"></i>Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <!-- Overview Tab -->
+      <div id="overview" class="tab-content active">
+        <h2>Platform Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="fas fa-rupee-sign"></i>
+            <div class="stat-info">
+              <p>Total Revenue</p>
+              <h3>₹1,25,430</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-book"></i>
+            <div class="stat-info">
+              <p>Total Bookings</p>
+              <h3>215</h3>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-user-plus"></i>
+            <div class="stat-info">
+              <p>New Users (Month)</p>
+              <h3>48</h3>
+            </div>
+          </div>
+          <div class="stat-card pending">
+            <i class="fas fa-id-card"></i>
+            <div class="stat-info">
+              <p>Pending Verifications</p>
+              <h3>12</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Verification Tab -->
+      <div id="verification" class="tab-content">
+        <h2>Pending Document Verifications</h2>
+        <div class="user-card">
+            <div class="user-info">
+                <h4>Ravi Varma</h4>
+                <p><i class="fas fa-envelope"></i> ravi.v@example.com</p>
+                <p><i class="fas fa-calendar-alt"></i> Submitted: Aug 05, 2025</p>
+            </div>
+            <div class="user-documents">
+                <a href="#" class="doc-link">View License</a>
+                <a href="#" class="doc-link">View AADHAAR</a>
+            </div>
+            <div class="user-actions">
+                <button class="btn btn-approve">Approve</button>
+                <button class="btn btn-reject">Reject</button>
+            </div>
+        </div>
+        <!-- More user cards would be dynamically added here -->
+      </div>
+      
+      <!-- User Management Tab -->
+      <div id="users" class="tab-content">
+        <h2>User Management</h2>
+        <div class="table-container">
+            <h4>Customers</h4>
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                    <tr><td>Priya Sharma</td><td>priya.s@example.com</td><td><span class="status-tag active">Active</span></td><td><button class="btn-small">View</button></td></tr>
+                    <tr><td>Amit Patel</td><td>amit.p@example.com</td><td><span class="status-tag suspended">Suspended</span></td><td><button class="btn-small">View</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+         <div class="table-container">
+            <h4>Owners</h4>
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Vehicles</th><th>Action</th></tr></thead>
+                <tbody>
+                    <tr><td>Suresh Kumar</td><td>suresh.k@example.com</td><td>3</td><td><button class="btn-small">View</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- Platform Revenue Tab -->
+      <div id="revenue" class="tab-content">
+        <h2>Platform Revenue & Payments</h2>
+        <div class="table-container">
+            <h4>Recent Transactions</h4>
+            <table>
+                <thead><tr><th>Transaction ID</th><th>User</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr><td>TRN-95123</td><td>Priya Sharma</td><td>₹2,400</td><td>Aug 04, 2025</td><td><span class="status-tag paid">Paid</span></td></tr>
+                    <tr><td>TRN-84321</td><td>Amit Patel</td><td>₹4,500</td><td>Aug 02, 2025</td><td><span class="status-tag paid">Paid</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+      </div>
+      
+      <!-- Complaints Tab -->
+      <div id="complaints" class="tab-content">
+        <h2>User Complaints</h2>
+        <div class="ticket-card">
+            <div class="ticket-header">
+                <h4>Complaint #1024 - Vehicle Not Clean</h4>
+                <span class="status-tag open">Open</span>
+            </div>
+            <p class="ticket-body">"The bike I rented (Pulsar NS200) was not cleaned properly before pickup..."</p>
+            <div class="ticket-footer">
+                <span><strong>User:</strong> Priya Sharma</span>
+                <button class="btn-small">View Details</button>
+            </div>
+        </div>
+      </div>
+      
+      <!-- Feedback Tab -->
+      <div id="feedback" class="tab-content">
+        <h2>Application Feedback</h2>
+        <div class="ticket-card">
+            <div class="ticket-header">
+                <h4>Feedback #512 - Feature Request</h4>
+                <span class="status-tag new">New</span>
+            </div>
+            <p class="ticket-body">"The app is great! Could you please add an option to filter vehicles by transmission type (automatic/manual)?"</p>
+            <div class="ticket-footer">
+                <span><strong>User:</strong> Amit Patel</span>
+                <button class="btn-small">Acknowledge</button>
+            </div>
+        </div>
+      </div>
+      
+      <!-- Settings Tab -->
+      <div id="settings" class="tab-content">
+        <h2>Platform Settings</h2>
+        <div class="settings-form">
+            <div class="input-group">
+                <label>Platform Commission Rate (%)</label>
+                <input type="number" value="15">
+            </div>
+            <div class="input-group">
+                <label>Google Maps API Key</label>
+                <input type="text" value="AIzaSyA... (hidden for security)" disabled>
+            </div>
+            <button class="btn">Save Settings</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tabId, element) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+    }
+  </script>
+</body>
+</html>

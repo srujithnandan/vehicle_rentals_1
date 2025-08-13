@@ -1,0 +1,79 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* Updated background with animation */
+  background: linear-gradient(135deg, #667eea, #764ba2, #2c3e50, #c3cfe2);
+  background-size: 400% 400%;
+  animation: backgroundAnimation 15s ease infinite;
+}
+
+/* Keyframe animation for the background */
+@keyframes backgroundAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* This is the new "window" panel style */
+.welcome-panel {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 3rem 4rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(5px); /* Creates a frosted glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 600px;
+}
+
+.main-header h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+
+.main-header .tagline {
+  font-size: 1.2rem;
+  color: #4a5568;
+  margin-bottom: 3rem;
+}
+
+/* General styles for all buttons */
+.nav-buttons a {
+  display: block; /* Changed to block for better mobile stacking */
+  margin: 10px 0; /* Adjusted margin */
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-buttons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Specific styles for each button */
+.btn-customer {
+  background-color: #007bff;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+
+.btn-owner {
+  background-color: #28a745;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+}
+
+.btn-admin {
+  background-color: #4a5568; /* Admin button color */
+  box-shadow: 0 4px 15px rgba(74, 85, 104, 0.3);
+}

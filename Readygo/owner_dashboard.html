@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard - READY GO</title>
+  <link rel="stylesheet" href="css/owner_dashboard_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <h1 class="logo">READY GO</h1>
+      <ul class="nav">
+        <li><a href="#" class="nav-item active" onclick="showTab('add', this)">Add Vehicle</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('change', this)">Manage Vehicles</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('bookings', this)">View Bookings</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('profile', this)">Edit Profile</a></li>
+        <li><a href="#" class="nav-item" onclick="showTab('support', this)">Support</a></li>
+        <li><a href="index.html" class="nav-item logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div id="add" class="tab-content active">
+        <h2>Add a New Vehicle</h2>
+        <form class="dashboard-form">
+          <div class="input-group">
+            <label>Vehicle Name</label>
+            <input type="text" name="vname" required>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label>Vehicle Number</label>
+              <input type="text" name="vnumber" required>
+            </div>
+            <div class="input-group">
+              <label>Type (e.g., Bike, Car)</label>
+              <input type="text" name="type" required>
+            </div>
+          </div>
+           <div class="input-group">
+              <label>Price per Day ($)</label>
+              <input type="number" name="price" required>
+            </div>
+          <div class="input-group">
+            <label>Upload Vehicle Photo</label>
+            <input type="file" name="photo" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn">Add Vehicle</button>
+        </form>
+      </div>
+
+      <div id="change" class="tab-content">
+        <h2>Update Vehicle Details</h2>
+        <form class="dashboard-form">
+          <div class="input-group">
+            <label>Existing Vehicle Number</label>
+            <input type="text" name="old_vnumber" required>
+          </div>
+          <hr>
+          <div class="input-group">
+            <label>New Vehicle Name</label>
+            <input type="text" name="new_vname">
+          </div>
+          <div class="input-group">
+            <label>New Price</label>
+            <input type="number" name="new_price">
+          </div>
+          <button type="submit" class="btn">Update Vehicle</button>
+        </form>
+      </div>
+
+      <div id="bookings" class="tab-content">
+        <h2>View Bookings</h2>
+        <form class="dashboard-form">
+          <div class="input-group">
+            <label>Search by Date</label>
+            <input type="date" name="booking_date">
+          </div>
+          <div class="input-group">
+            <label>Vehicle Number (optional)</label>
+            <input type="text" name="vnum">
+          </div>
+          <button type="submit" class="btn">View Bookings</button>
+        </form>
+      </div>
+
+      <div id="profile" class="tab-content">
+        <h2>Edit Your Profile</h2>
+        <form class="dashboard-form">
+           <div class="input-group">
+            <label>Owner Name</label>
+            <input type="text" name="oname" required>
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+          </div>
+           <div class="input-group">
+            <label>Phone</label>
+            <input type="text" name="phone" required>
+          </div>
+          <div class="input-group">
+            <label>Address</label>
+            <textarea name="address" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn">Update Profile</button>
+        </form>
+      </div>
+
+      <div id="support" class="tab-content">
+        <h2>Support Center</h2>
+        <div class="support-info">
+          <p>If you face any issues, please reach out to our dedicated support team.</p>
+          <p><strong>Email:</strong> <a href="mailto:support@readygo.com">support@readygo.com</a></p>
+          <p><strong>Phone:</strong> +91 9182040905</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <script>
+    function showTab(tabId, element) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+    }
+  </script>
+</body>
+</html>
